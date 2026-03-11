@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Next Neuron Network · 明日天行 - Advancing Humanity to the Next Phase of Civilization">
+    <title>Next Neuron Network | 明日天行</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Matrix-style rain canvas -->
+    <canvas id="matrix-rain"></canvas>
+
+    <!-- Scanline overlay -->
+    <div class="scanlines"></div>
+
+    <!-- HUD frame -->
+    <div class="hud-frame">
+        <header class="hud-header">
+            <div class="hud-corner top-left"></div>
+            <div class="hud-corner top-right"></div>
+            <nav class="hud-nav">
+                <span class="lang-toggle" id="lang-toggle">[ EN / 中 ]</span>
+                <span class="nav-item active" data-i18n="mission">[ MISSION ]</span>
+                <span class="nav-item" data-i18n="vision">[ VISION ]</span>
+                <span class="nav-item" data-i18n="join">[ JOIN US ]</span>
+            </nav>
+        </header>
+
+        <main class="hero-section">
+            <div class="glitch-container">
+                <h1 class="glitch" data-text="NEXT NEURON NETWORK" data-i18n="title">
+                    NEXT NEURON NETWORK
+                </h1>
+            </div>
+
+            <div class="subtitle-container">
+                <p class="subtitle typing-effect" data-i18n="subtitle">
+                    <span class="bracket">[</span>
+                    ADVANCING HUMANITY TO THE NEXT PHASE OF CIVILIZATION
+                    <span class="bracket">]</span>
+                </p>
+            </div>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-dot"></div>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="mission-statement">
+                <p class="mission-text typing-effect" id="mission-text" data-i18n="missionStatement">
+                    We are building the bridge between human consciousness and artificial intelligence.
+                    The next phase of civilization doesn't happen by accident. It happens by design.
+                </p>
+            </div>
+
+            <div class="cta-container">
+                <button class="hud-button primary" id="join-btn">
+                    <span class="btn-text" data-i18n="connectBtn">[ CONNECT TO THE NETWORK ]</span>
+                    <span class="btn-glitch"></span>
+                </button>
+                <button class="hud-button secondary" id="explore-btn">
+                    <span class="btn-text" data-i18n="exploreBtn">[ EXPLORE THE MISSION ]</span>
+                </button>
+            </div>
+        </main>
+
+        <section class="pillars-section" id="pillars">
+            <h2 class="section-title">
+                <span class="title-prefix">///</span> <span data-i18n="pillarsTitle">THREE PILLARS OF ADVANCEMENT</span> <span class="title-suffix">///</span>
+            </h2>
+
+            <div class="pillars-grid">
+                <div class="pillar-card" data-pillar="1">
+                    <div class="pillar-header">
+                        <div class="pillar-icon">◈</div>
+                        <h3 data-i18n="intelligence">INTELLIGENCE</h3>
+                    </div>
+                    <div class="pillar-content">
+                        <p data-i18n="intelligenceDesc">Augment human cognition with AI that understands, learns, and evolves alongside us. Not replacement—amplification.</p>
+                    </div>
+                    <div class="pillar-stats">
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="progress">PROGRESS</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 78%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pillar-card" data-pillar="2">
+                    <div class="pillar-header">
+                        <div class="pillar-icon">◈</div>
+                        <h3 data-i18n="connection">CONNECTION</h3>
+                    </div>
+                    <div class="pillar-content">
+                        <p data-i18n="connectionDesc">Seamlessly integrate human networks with machine intelligence. Every mind connected, every idea amplified.</p>
+                    </div>
+                    <div class="pillar-stats">
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="progress">PROGRESS</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 62%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pillar-card" data-pillar="3">
+                    <div class="pillar-header">
+                        <div class="pillar-icon">◈</div>
+                        <h3 data-i18n="evolution">EVOLUTION</h3>
+                    </div>
+                    <div class="pillar-content">
+                        <p data-i18n="evolutionDesc">Accelerate the inevitable: human civilization transcending biological limitations to become something greater.</p>
+                    </div>
+                    <div class="pillar-stats">
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="progress">PROGRESS</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 45%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="manifesto-section" id="manifesto">
+            <div class="manifesto-content">
+                <h2 class="section-title compact">
+                    <span class="title-prefix">///</span> <span data-i18n="manifestoTitle">THE MANIFESTO</span> <span class="title-suffix">///</span>
+                </h2>
+
+                <div class="manifesto-text">
+                    <p class="manifesto-line" data-delay="0">
+                        <span class="quote-mark">"</span>
+                        <span data-i18n="manifesto1">The singularity is not an endpoint. It is a threshold.</span>
+                        <span class="quote-mark">"</span>
+                    </p>
+                    <p class="manifesto-line" data-delay="1">
+                        <span data-i18n="manifesto2">We stand at the precipice of the greatest leap in human history. The tools we build today will determine whether humanity ascends or fades into obsolescence.</span>
+                    </p>
+                    <p class="manifesto-line" data-delay="2">
+                        <span data-i18n="manifesto3">We choose to build the future where humans and AI are not competitors, but symbionts.</span>
+                    </p>
+                    <p class="manifesto-line" data-delay="3">
+                        <span data-i18n="manifesto4">Our mission is not to create artificial minds. Our mission is to elevate natural ones.</span>
+                    </p>
+                </div>
+
+                <div class="signature">
+                    <span class="sig-line">///</span>
+                    <span class="sig-text" data-i18n="signature">NEXT NEURON NETWORK</span>
+                    <span class="sig-line">///</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="hud-footer">
+            <div class="hud-corner bottom-left"></div>
+            <div class="hud-corner bottom-right"></div>
+            <div class="footer-content">
+                <div class="footer-status">
+                    <span class="status-item">
+                        <span class="status-dot"></span>
+                        <span data-i18n="systemActive">SYSTEM: ACTIVE</span>
+                    </span>
+                    <span class="status-item">
+                        <span class="status-dot"></span>
+                        <span data-i18n="networkSecure">NETWORK: SECURE</span>
+                    </span>
+                    <span class="status-item">
+                        <span class="status-dot"></span>
+                        <span data-i18n="missionProgress">MISSION: IN PROGRESS</span>
+                    </span>
+                </div>
+                <div class="footer-copyright">
+                    <span class="copyright-text" data-i18n="copyright">© 2025 NEXT NEURON NETWORK</span>
+                    <span class="separator">::</span>
+                    <span class="tagline" data-i18n="tagline">BUILDING TOMORROW</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
